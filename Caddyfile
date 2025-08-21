@@ -1,0 +1,35 @@
+{
+
+	metrics
+}
+
+http://backend.simasten.bantenprov.go.id http://document.simasten.bantenprov.go.id {
+	# Set this path to your site's directory.
+	root * /app/public
+	#root * /home/simasnten/under-construction-template
+	encode gzip zstd
+	# Enable the static file server.
+	file_server {
+		hide .* web.config *.txt *.lock
+	}
+	php_fastcgi localhost:9000
+	log {
+		output file /var/log/caddy/simasten-sw2-access.log {
+			roll_size 1GiB
+			roll_keep 5
+			roll_keep_for 7d
+		}
+		format json
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "no-referrer-when-downgrade"
+		X-Xss-Protection "1; mode=block"
+		-Server 
+		X-Permitted-Cross-Domain-Policies "none"
+	}
+
+}

@@ -1,0 +1,25 @@
+services:
+  php-cli:
+    image: localhost:5000/backend-cli-dev:latest
+    build: .
+    volumes:
+      - ./simasnten-paltform:/app
+      - ./supervisord.conf:/etc/supervisor/conf.d/supervisord.conf
+    ports:
+      - "2222:22"   # akses ssh ke container
+    deploy:
+      mode: replicated
+      replicas: 1   # cukup 1 untuk dev
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+      restart_policy:
+        condition: on-failure
+    networks:
+      - devnet
+   command: ["tail", "-f", "/dev/null"]  # Keep container running
+
+networks:
+  devnet:
+    driver: overlay

@@ -1,0 +1,31 @@
+{
+    # Auto HTTPS
+    metrics
+}
+
+:80 {
+    root * /app/public
+    file_server
+    php_fastcgi localhost:9002
+    encode gzip zstd
+    
+    # Security headers
+    header {
+        X-Frame-Options SAMEORIGIN
+        Strict-Transport-Security "max-age=31536000; preload"
+        X-Content-Type-Options nosniff
+        X-XSS-Protection "1; mode=block"
+        Referrer-Policy no-referrer-when-downgrade
+        X-Permitted-Cross-Domain-Policies "none"
+    }
+    
+    log {
+        output file /var/log/caddy/backend-2.access.log {
+	    roll_size 1GiB
+	    roll_keep 5
+	    roll_keep_for 7d
+	    }
+	   format json
+    }
+
+}
